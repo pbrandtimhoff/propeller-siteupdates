@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propeller Effect Mobile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Space+Mono:wght@400;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--ink:#260E41;--bg:#EFE6FA;--off:#FEFFF5;--hot:#FE20B0;--mint:#80F4A8;--muted:rgba(38,14,65,.65)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140826;--ink:#FEFFF5;--muted:rgba(254,255,245,.65)}}
+:root[data-theme="dark"]{--bg:#140826;--ink:#FEFFF5;--muted:rgba(254,255,245,.65)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;min-height:100vh}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px max(16px,3vw) 0}
+h1{margin:0;font:700 26px/1 Oswald,sans-serif;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--hot)}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+.bar button{font:700 12px 'Space Mono',monospace;text-transform:uppercase;border:2px solid #260E41;border-radius:999px;padding:8px 14px;background:var(--off);color:#260E41;cursor:pointer;box-shadow:3px 3px 0 #260E41}
+.bar button:hover{transform:translate(-1px,-1px)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(20px,4vw,64px);padding:20px 16px 32px}
+.dev{display:flex;flex-direction:column;align-items:center;gap:12px}
+.dev p{margin:0;font:700 12px 'Space Mono',monospace;text-transform:uppercase;color:var(--muted)}
+.scaler{position:relative}.scaler>.phone{transform-origin:top left;position:absolute;left:0;top:0}
+.phone{position:relative;background:#0c0618;border-radius:54px;padding:14px;box-shadow:0 0 0 2px #3a2560,0 24px 60px rgba(20,8,38,.45)}
+.phone.se{border-radius:44px;padding:58px 14px 66px}
+.phone.se::after{content:"";position:absolute;left:50%;bottom:12px;translate:-50% 0;width:44px;height:44px;border-radius:50%;border:2px solid #3a2560}
+.phone.se::before{content:"";position:absolute;left:50%;top:26px;translate:-50% 0;width:60px;height:6px;border-radius:3px;background:#3a2560}
+.screen{position:relative;overflow:hidden;border-radius:42px;background:#000}
+.phone.se .screen{border-radius:4px}
+.island{position:absolute;top:11px;left:50%;translate:-50% 0;width:120px;height:34px;border-radius:20px;background:#000;z-index:2;pointer-events:none}
+iframe{display:block;border:0}
+</style>
+<header>
+  <h1>Propeller <em>effect</em> · mobile</h1>
+  <div class="bar"><button id="reload" type="button">Reload both</button></div>
+</header>
+<div class="row" id="row">
+  <div class="dev"><div class="scaler"><div class="phone"><div class="screen"><iframe src="index.html" width="393" height="852" title="iPhone 15 preview"></iframe></div></div></div><p>iPhone 15 · 393×852</p></div>
+  <div class="dev"><div class="scaler"><div class="phone se"><div class="screen"><iframe src="index.html" width="375" height="667" title="iPhone SE preview"></iframe></div></div></div><p>iPhone SE · 375×667</p></div>
+</div>
+<script>
+const sc=[...document.querySelectorAll('.scaler')];
+function fit(){const ph=sc.map(s=>s.firstElementChild);const ws=ph.map(p=>p.offsetWidth),hs=ph.map(p=>p.offsetHeight);const side=innerWidth>=ws[0]+ws[1]+120;
+  let k=Math.min(1,(innerHeight-120)/Math.max(...hs));k=side?Math.min(k,(innerWidth-120)/(ws[0]+ws[1])):Math.min(1,(innerWidth-32)/Math.max(...ws));
+  sc.forEach((s,i)=>{ph[i].style.transform=`scale(${k})`;s.style.width=ws[i]*k+'px';s.style.height=hs[i]*k+'px'})}
+addEventListener('resize',fit);fit();
+document.getElementById('reload').onclick=()=>document.querySelectorAll('iframe').forEach(f=>f.src=f.src);
+</script>
