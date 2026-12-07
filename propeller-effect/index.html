@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 </head><body>
 <title>Collective Impact Map</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -14,6 +14,7 @@
 :root{color-scheme:dark;--ink:#260E41;--night:#1a0b30;--off:#FEFFF5;--pink:#FF84D1;--hot:#FE20B0;--mint:#80F4A8;--yellow:#EEFF5B;--cyan:#8DEEFD;--lav:#CE9FFF;--coral:#FF9378;--gold:#FBB950;--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px))}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+html,body,button,a,.card{touch-action:manipulation}
 html,body{height:100%}
 body{margin:0;background:var(--night);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
 .stage{position:fixed;inset:0;background:#05091a;overflow:hidden;touch-action:none;cursor:grab}
@@ -62,7 +63,7 @@ body{margin:0;background:var(--night);color:var(--ink);font:16px/1.45 Inter,syst
 .invite input{flex:1 1 220px;max-width:300px;font:16px 'Space Mono',monospace;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
 .invite .btn{background:var(--yellow);padding:10px 16px}
 .pts{display:inline-block;margin-top:10px;padding:4px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow);font:700 12px 'Space Mono',monospace}
-.tip{position:fixed;z-index:6;padding:12px 16px;box-shadow:4px 4px 0 var(--c,var(--pink));pointer-events:none;translate:-50% calc(-100% - 14px);white-space:nowrap}
+.tip{position:fixed;z-index:7;padding:12px 16px;box-shadow:4px 4px 0 var(--c,var(--pink));pointer-events:none;max-width:min(320px,calc(100vw - 24px));white-space:normal}.tip b{overflow-wrap:anywhere}
 .tip b{display:block;font:700 20px/1 Oswald,sans-serif;text-transform:uppercase}
 .tip span{font:400 12px 'Space Mono',monospace}
 .node,.me{cursor:pointer;outline:none}.me .disc{transition:transform .2s cubic-bezier(.34,1.56,.64,1);transform-box:fill-box;transform-origin:center}.me:hover .disc,.me:focus-visible .disc{transform:scale(1.05)}
@@ -219,10 +220,13 @@ function show(i,el){
   const r=el.getBoundingClientRect();
   document.getElementById('tname').textContent=p.hidden?'Private member':p.name;
   document.getElementById('tmeta').textContent=p.hidden?'Activity counted, name hidden':p.acts+' actions · joined '+p.joined;
-  tip.style.setProperty('--c',p.col);tip.style.left=Math.min(Math.max(r.left+r.width/2,110),innerWidth-110)+'px';const below=r.top<130;tip.style.translate=below?'-50% 14px':'';tip.style.top=(below?r.bottom:r.top)+'px';tip.hidden=false;
+  tip.style.setProperty('--c',p.col);tip.hidden=false;placeTip(r);
 }
-function showMe(m){const d=V[view],r=m.getBoundingClientRect();document.getElementById('tname').textContent='You · '+d.name;document.getElementById('tmeta').textContent=d.people.length?d.people.length+' invited directly · '+d.stats[0][0]+' reached':'Invite someone to start your map';tip.style.setProperty('--c','#FEFFF5');tip.style.left=(r.left+r.width/2)+'px';tip.style.translate='';tip.style.top=r.top+'px';tip.hidden=false}
-function tipAt(el,name,meta,col){const r=el.getBoundingClientRect();document.getElementById('tname').textContent=name;document.getElementById('tmeta').textContent=meta;tip.style.setProperty('--c',col);tip.style.left=Math.min(Math.max(r.left+r.width/2,110),innerWidth-110)+'px';tip.style.translate='';tip.style.top=r.top+'px';tip.hidden=false}
+function placeTip(r){const M=10,W=innerWidth,H=innerHeight,tw=tip.offsetWidth,th=tip.offsetHeight,cx=r.left+r.width/2;
+  const l=Math.min(Math.max(cx-tw/2,M),W-tw-M);let t=r.top-th-14;if(t<M)t=r.bottom+14;if(t+th>H-M)t=Math.max(M,Math.min(H-th-M,(r.top+r.bottom)/2-th/2));
+  tip.style.translate='0 0';tip.style.left=l+'px';tip.style.top=t+'px'}
+function showMe(m){const d=V[view],r=m.getBoundingClientRect();document.getElementById('tname').textContent='You · '+d.name;document.getElementById('tmeta').textContent=d.people.length?d.people.length+' invited directly · '+d.stats[0][0]+' reached':'Invite someone to start your map';tip.style.setProperty('--c','#FEFFF5');tip.hidden=false;placeTip(r)}
+function tipAt(el,name,meta,col){const r=el.getBoundingClientRect();document.getElementById('tname').textContent=name;document.getElementById('tmeta').textContent=meta;tip.style.setProperty('--c',col);tip.hidden=false;placeTip(r)}
 function showKid(k){const K=KPs[+k.dataset.k],p=V[view].people[K.i];tipAt(k,K.name,'Invited by '+(p.hidden?'a private member':p.name)+' · '+K.acts+' actions · brought in '+K.gk,K.col)}
 function showGk(el){const G=GPs[+el.dataset.g];tipAt(el.querySelector('circle:last-child'),G.name,'Invited by '+G.K.name+' · '+G.acts+' actions',G.K.col)}
 let pin=null;const clearSel=()=>{tip.hidden=true;sel=-1;svg.querySelectorAll('.node.on').forEach(x=>x.classList.remove('on'))};
@@ -235,8 +239,14 @@ document.getElementById('zin').onclick=()=>setZ(z+.25);
 document.getElementById('zout').onclick=()=>setZ(z-.25);
 stage.addEventListener('wheel',e=>{e.preventDefault();setZ(z*(e.deltaY<0?1.1:.9))},{passive:false});
 let drag=null;
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('.node,.kid,.me,.gk'))return;drag={x:e.clientX-px,y:e.clientY-py,moved:false};stage.classList.add('drag')});
-addEventListener('pointermove',e=>{if(!drag)return;px=e.clientX-drag.x;py=e.clientY-drag.y;drag.moved=true;tip.hidden=true;draw()});
+const ptr=new Map();let pinch=null;
+stage.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptr.size===2){const [a,b]=[...ptr.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z0:z};drag=null;tip.hidden=true;return}},true);
+addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&ptr.size===2){const [a,b]=[...ptr.values()],nz=Math.min(2.5,Math.max(.5,pinch.z0*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d));z=zt=nz;draw()}},true);
+const endP=e=>{ptr.delete(e.pointerId);if(ptr.size<2)pinch=null};addEventListener('pointerup',endP,true);addEventListener('pointercancel',endP,true);
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+stage.addEventListener('pointerdown',e=>{if(pinch||e.target.closest('.node,.kid,.me,.gk'))return;drag={x:e.clientX-px,y:e.clientY-py,moved:false};stage.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!drag||pinch)return;px=e.clientX-drag.x;py=e.clientY-drag.y;drag.moved=true;tip.hidden=true;draw()});
 addEventListener('pointerup',()=>{drag=null;stage.classList.remove('drag')});
 stage.addEventListener('dblclick',()=>{px=py=0;setZ(1)});
 document.getElementById('v-full').onclick=()=>{view='full';render()};
