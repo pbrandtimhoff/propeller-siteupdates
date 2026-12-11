@@ -766,10 +766,80 @@
 </style>
 
 <style id="live-assets">
+  /* "No purchase necessary." nudged 8px to the right */
+  .hx .hx-fine{position:relative;left:8px;}
+  /* progress bars: coloured fill over a faint track (pink on Hinterland, green on the Sara slides) */
+  .hx .hx-dot::before,.hx .hx-dot span{top:10px;height:4px;border-radius:2px;}
+  .hx .hx-dot::before{background:rgba(254,255,245,.28);}
+  .hx .hx-dot span{background:#80f4a8;box-shadow:0 0 8px rgba(128,244,168,.55);}
+  .hx:has(.hx-hint.on) .hx-dot span{background:#e8a0c4;box-shadow:0 0 8px rgba(232,160,196,.55);}
+  /* progress fill is drawn by script */
+  .hx .hx-dot span,.hx .hx-dot.on span{animation:none!important;}
+  /* VIEW LINEUP button + full-lineup popup */
+  .hx-acts .hx-lineup-btn{grid-column:1/-1;justify-self:center;width:40%;padding:0;border:0;background:none;cursor:pointer;line-height:0;border-radius:999px;transition:transform .3s cubic-bezier(.34,1.56,.64,1),filter .2s;}
+  .hx-lineup-btn img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));}
+  .hx-lineup-btn:hover{transform:scale(1.06);} .hx-lineup-btn:active{transform:scale(.98);}
+  .hx-lineup-btn:focus-visible{outline:3px solid #f8f8da;outline-offset:4px;}
+  .lu-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:clamp(16px,4vh,48px) 16px;}
+  .lu-modal[hidden]{display:none;}
+  .lu-backdrop{position:absolute;inset:0;background:rgba(12,8,20,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:lu-fade .3s ease both;}
+  .lu-img{position:relative;max-width:min(92vw,820px);max-height:calc(100vh - 2*clamp(16px,4vh,48px));width:auto;height:auto;border-radius:0;box-shadow:0 24px 60px rgba(0,0,0,.55);transform-origin:var(--lu-ox,50%) var(--lu-oy,50%);animation:lu-grow .45s cubic-bezier(.2,.9,.3,1.1) both;}
+  .lu-x{position:fixed;top:16px;right:16px;z-index:2;width:48px;height:48px;display:grid;place-items:center;padding:0;border:2px solid #201818;border-radius:50%;background:#f8f8da;color:#201818;cursor:pointer;box-shadow:3px 3px 0 #201818;transition:transform .2s;animation:lu-fade .3s .15s ease both;}
+  .lu-x:hover{transform:rotate(90deg) scale(1.06);}
+  .lu-x:focus-visible{outline:3px solid #e35a22;outline-offset:3px;}
+  .lu-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;}
+  .lu-modal.closing .lu-backdrop,.lu-modal.closing .lu-x{animation:lu-fade .22s ease reverse both;}
+  .lu-modal.closing .lu-img{animation:lu-grow .25s ease-in reverse both;}
+  @keyframes lu-fade{from{opacity:0}to{opacity:1}}
+  @keyframes lu-grow{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+  body.lu-open{overflow:hidden;}
+  /* lineup pops in, one after another, each time the Hinterland slide comes up */
+  @keyframes hx-pop{0%{opacity:0;scale:.35;translate:0 40px;}60%{opacity:1;scale:1.08;translate:0 -4px;}100%{opacity:1;scale:1;translate:0 0;}}
+  .hx-hint.on .hx-act,.hx-hint.on .hx-more{animation:hx-pop .7s cubic-bezier(.34,1.56,.64,1) both;}
+  .hx-hint.on .hx-act:nth-child(1){animation-delay:.35s;} .hx-hint.on .hx-act:nth-child(2){animation-delay:.55s;}
+  .hx-hint.on .hx-act:nth-child(3){animation-delay:.75s;} .hx-hint.on .hx-act:nth-child(4){animation-delay:.95s;}
+  .hx-hint.on .hx-more{animation-delay:1.25s;}
+  /* Hinterland lineup on the right (like the Holiday Giving slide) */
+  .hx-acts{flex:0 0 auto;width:min(500px,38vw);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;justify-items:center;}
+  .hx-act{margin:0;width:100%;display:flex;flex-direction:column;align-items:center;transition:transform .35s var(--pop);}
+  .hx-act .ph{width:78%;aspect-ratio:1;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));}
+  .hx-act .nm{position:relative;width:100%;height:64px;object-fit:contain;object-position:50% 0;margin-top:-12%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));}
+  .hx-act:hover{transform:scale(1.05);}
+  .hx-act:nth-child(1) .nm{width:114%;max-width:none;flex:none;}
+  @media (max-width:900px){.hx-act:nth-child(1) .nm{width:110%;}}
+  .hx-more{grid-column:1/-1;justify-self:center;width:62%;margin:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));}
+  @media (max-width:900px){
+    /* phones: everything grouped at the bottom: details, Enter to win, then the artist row + VIEW LINEUP */
+    .hx-hint .hx-in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"eye" "logo" "sub" "cta" "acts";align-content:end;row-gap:0;}
+    .hx-hint .hx-copy{display:contents;}
+    .hx-hint .hx-acts{margin-top:28px !important;}
+    .hx-hint .hx-eye{grid-area:eye;margin-top:0;} .hx-hint .hx-h-logo{grid-area:logo;} .hx-hint .hx-sub{grid-area:sub;}
+    .hx-hint .hx-cta{grid-area:cta;margin-top:24px;}
+    .hx-hint .hx-btn{margin-top:0;}
+    .hx-hint .hx-fine{margin-top:12px;}
+    .hx-hint .hx-acts{grid-area:acts;justify-self:start;width:100%;max-width:340px;margin:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px;}
+    .hx-act .ph{width:80%;} .hx-act .nm{margin-top:-10%;height:22px;}
+    .hx-act:nth-child(1) .nm{width:118%;}
+    .hx-hint .hx-lineup-btn{width:42%;margin-top:4px;justify-self:start;}
+  }
+  .hx-h-logo{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,1.6vw,20px);}
+  .hx-hint .hx-copy{width:min(640px,100%);}
+  /* Hinterland slide colours, taken from the Hinterland artwork */
+  .hx-hint{--hl-cream:#f8f8da;--hl-ink:#201818;--hl-olive:#a8b03a;--hl-orange:#e35a22;--hl-pink:#e8a0c4;--hl-blue:#6aa8d6;}
+  .hx-hint .hx-eye{color:var(--hl-olive);}
+  .hx-hint .hx-sub{color:var(--hl-cream);}
+  .hx-hint .hx-fine{color:var(--hl-cream);opacity:.75;}
+  .hx-hint .hx-btn{background:var(--hl-pink);color:var(--hl-ink);border-color:var(--hl-ink);box-shadow:3px 3px 0 var(--hl-cream);}
+  .hx-hint .hx-btn:hover{box-shadow:6px 6px 0 var(--hl-cream);}
+  .hx-hint .hx-btn:focus-visible{outline:3px solid var(--hl-cream);outline-offset:3px;}
+  /* equal space above and below the Hinterland logo (text trimmed to its letters so the gaps are what you see) */
+  .hx-hint .hx-eye{margin-bottom:var(--logo-gap,22px);text-box:trim-end alphabetic;}
+  .hx-hint .hx-sub{margin-top:var(--logo-gap,22px);text-box:trim-start cap;}
+  @media (max-width:650px){.hx-hint{--logo-gap:16px;}}
+  .hx-h-logo{width:100%;}
+  .hx-logo{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45));}
   /* Sara video slide: video fades in over its poster once playing */
-  .hx-vid{opacity:0;transition:opacity .8s ease;}
-  .hx-vid.playing{opacity:1;}
-  .hx-sara-vid .hx-bg{object-position:50% 40%;}
+  .hx-vslide .hx-bg{object-position:50% 40%;}
   .me-eye{font-size:clamp(16px,1.5vw,22px);letter-spacing:2.4px;margin-bottom:14px;}
   .me-name{-webkit-text-stroke:5px #260e41;paint-order:stroke fill;text-shadow:none!important;filter:drop-shadow(4px 4px 0 #fe20b0);}
   @media (max-width:650px){.me-name{-webkit-text-stroke:4px #260e41;filter:drop-shadow(3px 3px 0 #fe20b0);}}
@@ -844,7 +914,29 @@
 </style>
 <main class="hm">
   <section class="hx" aria-roledescription="carousel" aria-label="Featured">
-    <div class="hx-slide hx-sara on" aria-roledescription="slide" aria-label="1 of 2">
+    <div class="hx-slide hx-vslide hx-hint on" data-dur="12000" aria-roledescription="slide" aria-label="1 of 3">
+      <img class="hx-bg" src="live/hinterland-header-poster.jpg" alt="">
+      <video class="hx-bg hx-vid" autoplay muted loop playsinline preload="auto" poster="live/hinterland-header-poster.jpg" src="live/hinterland-header.mp4" aria-hidden="true"></video>
+      <div class="hx-in">
+        <div class="hx-copy">
+          <p class="hx-eye">Win a VIP trip</p>
+          <h2 class="hx-h hx-h-logo"><img class="hx-logo" src="live/hinterland-2027-logo.png" alt="Hinterland 2027, July 30 to August 1, St. Charles, Iowa"></h2>
+          <p class="hx-sub">2 VIP tickets to Hinterland Music Festival on July 30 - August 1.</p>
+          <div class="hx-cta">
+            <a class="hx-btn" href="rewards.html" target="_top">Enter to win</a>
+            <p class="hx-fine">No purchase necessary.</p>
+          </div>
+        </div>
+        <div class="hx-acts" aria-label="Lineup includes Billy Strings, Phoebe Bridgers, Remi Wolf, Slayyyter and many more">
+          <figure class="hx-act"><img class="ph" src="live/hl-billystrings.webp" alt=""><img class="nm" src="live/hl-billystrings-name.webp" alt=""></figure>
+          <figure class="hx-act"><img class="ph" src="live/hl-phoebebridgers.webp" alt=""><img class="nm" src="live/hl-phoebebridgers-name.webp" alt=""></figure>
+          <figure class="hx-act"><img class="ph" src="live/hl-remiwolf.webp" alt=""><img class="nm" src="live/hl-remiwolf-name.webp" alt=""></figure>
+          <figure class="hx-act"><img class="ph" src="live/hl-slayyyter.webp" alt=""><img class="nm" src="live/hl-slayyyter-name.webp" alt=""></figure>
+          <button class="hx-more hx-lineup-btn" type="button" aria-haspopup="dialog" aria-controls="lineup-modal"><img src="live/hl-viewlineup.webp" alt="View lineup"></button>
+        </div>
+      </div>
+    </div>
+    <div class="hx-slide hx-sara" aria-roledescription="slide" aria-label="2 of 3">
       <picture><source media="(max-width:700px)" srcset="live/sara-bareilles-header-mobile.jpg"><img class="hx-bg hx-bg-sara" src="live/sara-bareilles-header.jpg" alt=""></picture>
       <div class="hx-in">
         <div class="hx-copy">
@@ -856,7 +948,7 @@
         </div>
       </div>
     </div>
-<div class="hx-slide hx-sara hx-sara-vid" aria-roledescription="slide" aria-label="2 of 2">
+    <div class="hx-slide hx-sara hx-vslide" aria-roledescription="slide" aria-label="3 of 3">
       <img class="hx-bg" src="live/sara-bareilles-header-poster.jpg" alt="">
       <video class="hx-bg hx-vid" muted loop playsinline preload="none" poster="live/sara-bareilles-header-poster.jpg" data-src="live/sara-bareilles-header.mp4" aria-hidden="true"></video>
       <div class="hx-in">
@@ -872,8 +964,14 @@
     <div class="hx-dots" role="tablist" aria-label="Choose slide">
       <button class="hx-dot on" type="button" role="tab" aria-label="Show slide 1" aria-selected="true"><span></span></button>
       <button class="hx-dot" type="button" role="tab" aria-label="Show slide 2" aria-selected="false"><span></span></button>
+      <button class="hx-dot" type="button" role="tab" aria-label="Show slide 3" aria-selected="false"><span></span></button>
     </div>
   </section>
+  <div class="lu-modal" id="lineup-modal" role="dialog" aria-modal="true" aria-label="Hinterland 2027 full lineup" hidden>
+    <div class="lu-backdrop" data-close></div>
+    <img class="lu-img" decoding="async" data-src="live/hinterland-2027-lineup.webp" alt="Hinterland 2027 lineup. Friday: Slayyyter, Remi Wolf, Ashe, Caroline Polachek, Tiffany Day, Florence Road, Violet Grohl, Judith. Saturday: Phoebe Bridgers, Malcolm Todd, The Backseat Lovers, Underscores, Joshua Slone, Emma Ogier, Westside Cowboy, Kinji. Sunday: Billy Strings, Zach Top, Stephen Wilson Jr., Avery Anna, Mon Rovîa, Medium Build, Wade Forster, and more. Plus a special performance by Haywire in a Cornfield.">
+    <button class="lu-x" type="button" aria-label="Close lineup" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
   <!-- Other hero slides, parked for now. Move them back into .hx (above the Sara slide) and add a dot for each to show them again. -->
   <template id="hx-parked">
     <div class="hx-slide hx-hol on" aria-roledescription="slide" aria-label="1 of 4">
@@ -1157,23 +1255,29 @@
 (function(){
   var hx=document.querySelector('.hx');if(!hx)return;
   var slides=[].slice.call(hx.querySelectorAll('.hx-slide')),dots=[].slice.call(hx.querySelectorAll('.hx-dot'));
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var D=7000,i=0,t=null,left=D,start=0;
+  var reduce=false; /* rotates regardless of the reduce-motion setting; the fill below is drawn by script */
+  var D=7000,i=0,t=null,left=D,start=0,cur=D;
   function show(n){i=(n+slides.length)%slides.length;
     slides.forEach(function(s,k){s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k===i?'false':'true');s.querySelectorAll('a').forEach(function(a){a.tabIndex=k===i?0:-1;});});
     dots.forEach(function(d,k){d.classList.toggle('on',k===i);d.setAttribute('aria-selected',k===i);var sp=d.querySelector('span');if(sp){sp.style.animation='none';void sp.offsetWidth;sp.style.animation='';}});
-    left=D;arm();try{slides[i].dispatchEvent(new CustomEvent('hx:show'));}catch(e){}}
+    left=cur=+slides[i].getAttribute('data-dur')||D;hx.style.setProperty('--hx-d',left+'ms');arm();try{slides[i].dispatchEvent(new CustomEvent('hx:show'));}catch(e){}}
   function arm(){clearTimeout(t);if(reduce||hx.classList.contains('paused'))return;start=Date.now();t=setTimeout(function(){show(i+1);},left);}
   function pause(){if(hx.classList.contains('paused'))return;hx.classList.add('paused');clearTimeout(t);left=Math.max(400,left-(Date.now()-start));}
-  function resume(){if(!hx.classList.contains('paused'))return;hx.classList.remove('paused');arm();}
+  function resume(){if(hx.dataset.lock)return;if(!hx.classList.contains('paused'))return;hx.classList.remove('paused');arm();}
+  hx.hxLock=function(on){if(on){hx.dataset.lock='1';pause();}else{delete hx.dataset.lock;if(!reduce)resume();}};
   if(slides.length<2){var dw=hx.querySelector('.hx-dots');if(dw)dw.hidden=true;return;}
   hx.style.setProperty('--hx-d',D+'ms');
   if(reduce)hx.classList.add('paused');
   dots.forEach(function(d,k){d.addEventListener('click',function(){show(k);});});
-  hx.addEventListener('mouseenter',pause);hx.addEventListener('mouseleave',function(){if(!reduce)resume();});
-  hx.addEventListener('focusin',pause);hx.addEventListener('focusout',function(e){if(!hx.contains(e.relatedTarget)&&!reduce)resume();});
+  hx.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches(':focus-visible'))pause();});hx.addEventListener('focusout',function(e){if(!hx.contains(e.relatedTarget)&&!reduce)resume();});
   hx.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){show(i+1);e.preventDefault();}if(e.key==='ArrowLeft'){show(i-1);e.preventDefault();}});
-  document.addEventListener('visibilitychange',function(){if(document.hidden)pause();else if(!reduce&&!hx.matches(':hover'))resume();});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)pause();else resume();});
+  /* progress bars: the current one fills as its slide's time runs; it holds while paused */
+  (function tick(){
+    var rem=hx.classList.contains('paused')?left:Math.max(0,left-(Date.now()-start));
+    dots.forEach(function(d,k){var sp=d.querySelector('span');if(sp)sp.style.width=(k===i?Math.min(100,100*(1-rem/cur)):0)+'%';});
+    requestAnimationFrame(tick);
+  })();
   show(0);
 })();
 
@@ -1206,16 +1310,45 @@
 })();
 </script>
 <script>
-/* Sara video slide: load the video the first time its slide is shown; pause it while another slide is up */
+/* Header videos: each plays (muted) while its slide is showing and pauses when it isn't; a lazy one loads on first show */
 (function(){
-  var sl=document.querySelector('.hx-sara-vid');if(!sl)return;var v=sl.querySelector('.hx-vid');
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  v.addEventListener('playing',function(){v.classList.add('playing');});
-  function go(){if(!v.src)v.src=v.getAttribute('data-src');v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}
-  sl.addEventListener('hx:show',go);
-  new MutationObserver(function(){if(!sl.classList.contains('on'))v.pause();}).observe(sl,{attributes:true,attributeFilter:['class']});
-  /* warm it up after the page settles so the first switch is smooth */
-  addEventListener('load',function(){setTimeout(function(){if(!v.src){v.preload='auto';v.src=v.getAttribute('data-src');}},1500);});
+  [].forEach.call(document.querySelectorAll('.hx .hx-vslide'),function(sl){
+    var v=sl.querySelector('.hx-vid');if(!v)return;
+    function go(){if(!v.getAttribute('src')&&v.getAttribute('data-src'))v.src=v.getAttribute('data-src');v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    sl.addEventListener('hx:show',go);
+    new MutationObserver(function(){if(sl.classList.contains('on'))go();else v.pause();}).observe(sl,{attributes:true,attributeFilter:['class']});
+    if(sl.classList.contains('on'))go();
+    else if(v.getAttribute('data-src'))addEventListener('load',function(){setTimeout(function(){if(!v.getAttribute('src')){v.preload='auto';v.src=v.getAttribute('data-src');}},1500);});
+  });
+})();
+</script>
+<script>
+/* VIEW LINEUP: open the full lineup, pause the header, close with X / Esc / click outside */
+(function(){
+  var btn=document.querySelector('.hx-lineup-btn'),m=document.getElementById('lineup-modal');if(!btn||!m)return;
+  var img=m.querySelector('.lu-img'),x=m.querySelector('.lu-x'),hx=document.querySelector('.hx'),last=null;
+  var kb=false,vids=[];
+  function open(e){
+    kb=!!(e&&e.detail===0);last=document.activeElement;
+    if(!img.getAttribute('src'))img.src=img.getAttribute('data-src');
+    var r=btn.getBoundingClientRect();m.hidden=false;m.classList.remove('closing');
+    var ir=img.getBoundingClientRect();
+    if(ir.width){img.style.setProperty('--lu-ox',((r.left+r.width/2-ir.left)/ir.width*100)+'%');img.style.setProperty('--lu-oy',((r.top+r.height/2-ir.top)/ir.height*100)+'%');}
+    document.body.classList.add('lu-open');
+    if(hx&&hx.hxLock)hx.hxLock(true);
+    vids=[].filter.call(document.querySelectorAll('.hx video'),function(v){return !v.paused;});vids.forEach(function(v){v.pause();});
+    x.focus();
+  }
+  function close(){
+    if(m.hidden||m.classList.contains('closing'))return;
+    m.classList.add('closing');
+    setTimeout(function(){m.hidden=true;m.classList.remove('closing');document.body.classList.remove('lu-open');if(kb&&last&&last.focus)last.focus();else if(document.activeElement)document.activeElement.blur();if(hx&&hx.hxLock)hx.hxLock(false);vids.forEach(function(v){var sl=v.closest('.hx-slide');if(!sl||sl.classList.contains('on')){var q=v.play();if(q&&q.catch)q.catch(function(){});}});vids=[];},240);
+  }
+  btn.addEventListener('click',open);
+  function warm(){if(!img.getAttribute('src'))img.src=img.getAttribute('data-src');}
+  btn.addEventListener('pointerenter',warm);btn.addEventListener('focus',warm);
+  m.addEventListener('click',function(e){if(e.target.closest('[data-close]'))close();});
+  document.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='Escape'){e.preventDefault();close();}else if(e.key==='Tab'){e.preventDefault();x.focus();}});
 })();
 </script>
 <!--nav-burger-->
