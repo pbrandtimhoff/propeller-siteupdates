@@ -1,0 +1,306 @@
+/* ============================================================
+   1. LOOK AND FEEL: change these to restyle the whole page
+   ============================================================ */
+:root{
+  /* colors */
+  --page:#ebdecc url(../img/background.webp) 50% 0/1100px auto;  /* page background: color, then the speckled paper image */
+  --paper:#fffdf5;        /* cream: round buttons, labels, pop-ups, header text */
+  --ink:#211725;          /* text, outlines, header and footer */
+  --pink:#f7bad5;         /* badge, selected donation, boxes panel */
+  --mint:#a9eacc;         /* main buttons */
+  --mint-hover:#80f4a8;
+  --lilac:#d6cae2;       /* plain purple: empty winner photo spots */
+  --dolls-page:#a1ddc1 url(../img/background-green.webp) 50% 0/1100px auto;  /* "Meet the dolls" background: speckled green paper */
+  --soft-green:#c4eadd;   /* "About" panel */
+  --brush:#f492bc;        /* ring around the selected photo thumbnail */
+  --highlight:#FE20B0;    /* selected text */
+  /* outlines, shadows, corners */
+  --border:2px solid var(--ink);
+  --shadow:0 4px var(--ink);
+  --radius:22px;
+  /* fonts (files are in /fonts) */
+  --font-heading:Heading,Oswald,Impact,sans-serif;
+  --font-label:Label,'Space Mono',monospace;
+  --font-body:Body,Inter,system-ui,sans-serif;
+}
+@font-face{font-family:Heading;src:url(../fonts/heading.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Label;src:url(../fonts/label.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Body;src:url(../fonts/body-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Body;src:url(../fonts/body-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Body;src:url(../fonts/body-700.woff2) format("woff2");font-weight:700;font-display:swap}
+
+/* ============ 2. Basics ============ */
+*{box-sizing:border-box}
+html{background:var(--page);color:var(--ink);font:16px/1.5 var(--font-body);scroll-behavior:smooth}
+body,h1,h2,h3,p{margin:0}
+main{overflow-x:clip}
+body:has(dialog[open]){overflow:hidden}
+::selection{background:var(--highlight);color:#fff}
+button,input{color:inherit;font:inherit;border:0;background:none;border-radius:0;padding:0;min-width:0}
+button,summary,label{cursor:pointer}
+button,a{-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.55;cursor:default}
+a{color:inherit;text-underline-offset:3px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #7852d6;outline-offset:3px}
+.wrap{width:min(calc(100% - 36px),1216px);margin:auto}
+.symbols{position:absolute;width:0;height:0}
+.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,summary,.cta,.option b,.reward strong{font:700 28px/1.12 var(--font-heading);text-transform:uppercase;letter-spacing:-.01em}
+nav,.login,.controls,.timing,.eyebrow,.viewnav{font:700 11px/1.3 var(--font-label);letter-spacing:.06em;text-transform:uppercase}
+.nav,.controls,.circle,.timing,.timing span,.cta,.option,.viewnav,footer .wrap,summary{display:flex;align-items:center}
+.nav,.timing,summary{justify-content:space-between}
+.circle{height:43px;width:43px;border-radius:50%;background:var(--paper);border:var(--border);justify-content:center;flex:none}
+/* hand-drawn arrow; the "back" one is the same drawing turned around */
+.arrow,.controls .arrow{width:23px;height:17px}.cta .arrow{width:32px;height:24px;flex:none}
+.back svg{transform:rotate(180deg)}
+.cta{width:100%;background:var(--mint);border:var(--border);box-shadow:var(--shadow);border-radius:15px;margin-top:14px;min-height:58px;padding:12px;justify-content:center;gap:14px;font-size:clamp(19px,5.8cqw,27px);line-height:1.12}
+
+/* ============ 3. Header and footer ============ */
+header,footer{background:var(--ink);color:var(--paper)}
+.nav{height:63px;position:relative}
+.nav a{text-decoration:none}
+.nav a:hover,footer a:hover{text-decoration:underline}
+.brand{width:127px;position:absolute;left:50%;transform:translateX(-50%)}
+#menu{width:44px;height:44px;display:grid;place-items:center;margin-left:-10px}
+nav{display:none}
+nav.open{display:grid;position:absolute;background:var(--ink);inset:100% -18px auto;padding:10px 24px 24px;z-index:10;gap:20px}
+.login{border:1px solid #ffffff80;padding:10px 13px;border-radius:99px;font-size:10px}
+footer .wrap{padding:34px 0 40px;gap:16px;flex-wrap:wrap;font-size:13px}
+footer img{width:138px;margin-right:auto;height:auto}
+footer small{width:100%}
+
+/* ============ 4. Hero: photos, headline, deadline ============ */
+.hero{padding:18px 0 35px;display:grid;grid-template-areas:"visual" "intro" "timing" "entry";grid-template-columns:100%;gap:16px}
+.visual{grid-area:visual;min-width:0}
+.stage{position:relative;aspect-ratio:1.19;border-radius:var(--radius);border:var(--border);box-shadow:var(--shadow);background:var(--ink);isolation:isolate;touch-action:pan-y}
+#expand{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:calc(var(--radius) - 3px);cursor:zoom-in}
+#expand span{display:grid;place-items:center;position:absolute;right:12px;top:12px;color:#fff;border-radius:100%;width:38px;height:38px;background:#21172577}
+#expand svg{width:18px}
+.wish{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 64%;display:none}
+#blowout{transition:opacity .4s}#blowout.on{transition:none}
+.live .wish{display:block}#blowout{opacity:0}#blowout.on{opacity:1}.live #expand span{display:none}.live #expand{cursor:default}
+.stage:not(.live) .film{display:none}
+/* "Make a wish" button: the hand-drawn art sets its shape, --h is its height */
+.film{--h:42px;position:absolute;left:10px;bottom:11px;height:var(--h);width:calc(var(--h)*3.887);transition:transform .2s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.film img{width:100%;height:100%;object-fit:contain}
+.film:disabled{opacity:.5}
+.controls{position:absolute;background:var(--paper);bottom:12px;height:40px;border-radius:60px;border:var(--border);font-size:10px;letter-spacing:.03em}
+.controls{right:12px}
+.controls button{width:37px;height:37px;border:0;background:transparent}
+.controls span{min-width:48px;text-align:center}
+.controls svg{width:17px}
+#thumbs{display:none}
+/* "38 winners" badge */
+.seal{position:absolute;left:-4.5%;top:-4%;width:32%;max-width:194px;height:auto;pointer-events:none}
+/* headline */
+.intro{grid-area:intro;margin-top:6px;container-type:inline-size}
+h1{font-size:16.6cqw;line-height:1.06;letter-spacing:-.02em}
+/* hand-drawn burst behind "Hayley's 38th Birthday" and the faces: the inset numbers are how far it reaches past the words (top, sides, bottom) */
+.burst{display:block;position:relative;padding-bottom:.27em}
+.burst:before{content:"";position:absolute;z-index:-1;inset:-.42em -.38em -.5em;background:url(../img/burst.svg) 50%/100% 100% no-repeat}
+/* changing faces beside "Birthday": height is the size */
+.faces{display:inline-block;height:1.8em;width:auto;margin:-.9em -.4em -.8em -.22em;vertical-align:-.08em}
+.dek{margin-top:22px;font-size:clamp(15px,3.56cqw,18px);line-height:1.48;letter-spacing:-.01em;text-wrap:pretty}
+.timing{grid-area:timing;gap:5px;font-size:clamp(8.5px,2.35vw,11px);letter-spacing:0}
+.timing span{gap:6px}
+.timing svg{width:16px;height:16px}
+
+/* ============ 5. Donation box ============ */
+#enter{grid-area:entry;scroll-margin-top:20px;border-top:1.5px solid var(--ink);padding-top:18px;container-type:inline-size}
+#how{font-size:5.75cqw;line-height:1.2;margin-bottom:16px;white-space:nowrap}
+#how a{text-decoration-thickness:1.5px;text-underline-offset:4px}
+.join{font-size:clamp(12.5px,3.62vw,14.5px);font-weight:600;margin:-8px 0 14px}
+.options{display:grid;gap:10px}
+.option{gap:10px;border:var(--border);border-radius:15px;background:#fff;min-height:60px;padding:12px 14px;cursor:pointer}
+.option.selected{background:var(--pink);box-shadow:0 2px var(--ink)}
+input[type=radio]{appearance:none;flex:none;width:20px;height:20px;border-radius:50%;border:var(--border);background:var(--paper);margin:0;cursor:pointer}
+input:checked:after{content:"";display:block;margin:3px;background:var(--ink);border-radius:50%;width:10px;height:10px}
+.option b{font-size:clamp(27px,8.8cqw,39px);line-height:1;letter-spacing:-.02em}
+/* "Birthday bonus" art: fills the room between $38 and the entries, up to max-width */
+.tag{flex:0 1 158px;width:0;min-width:0;height:auto;object-fit:contain}
+.reward{margin-left:auto;text-align:right;white-space:nowrap}
+.reward strong{font-size:clamp(19px,6.2cqw,28px)}
+.reward small{display:block;font-size:clamp(10px,2.92cqw,13px);font-weight:600;margin-top:1px}
+.amount{min-width:0;flex:1;display:flex;font-size:clamp(14px,4.2cqw,18px);font-weight:700;gap:5px}
+#money{width:100%;outline:none}
+#money::placeholder{color:#584f59;font-weight:600}
+#other:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+#rate{font-weight:600;font-size:clamp(11px,3.42cqw,15px);white-space:nowrap}
+#tip{font-size:13.5px;font-weight:600;margin:10px 2px 0}
+.notice{margin:16px auto 0;line-height:1.55;font-size:12px;text-align:center}
+.notice a{font-weight:700;white-space:nowrap}
+
+/* ============ 6. Meet the dolls: the cake ============ */
+.collection{background:var(--dolls-page);border-block:var(--border);padding:34px 0 0;overflow:hidden}
+.galleryhead{text-align:center}
+.galleryhead h2{font-size:clamp(28px,9.4vw,66px);display:flex;align-items:center;justify-content:center;gap:.26em;white-space:nowrap}
+.galleryhead h2 img{height:1.15em;width:auto;flex:none}
+.galleryhead h2 .doodle{height:1.4em;margin:-.13em -.09em -.13em 0}
+.galleryhead p{font-weight:600;margin-top:5px}
+/* --w is the width of one doll; site.js sets it from the screen size.
+   Each layer is one picture from img/cake (frosting, sprinkles and board together), chosen in js/content.js.
+   --squash: height of each layer compared with the original art (1 = not squashed, .75 = 25% shorter).
+   --sink: how deep the dolls' feet sit behind the frosting. --stack: how far each layer tucks up under the one above (smaller = more space between rows). */
+#cake{--squash:.75;--sink:.34;--stack:.84;margin:calc(24px + var(--w)*.7) auto 0;width:max-content;max-width:100%;padding-bottom:34px}
+.tier{position:relative;isolation:isolate;margin:0 auto;width:calc(var(--n)*var(--w) + var(--w)*.5)}
+.tier+.tier{margin-top:calc(var(--w)*-1*var(--stack))}
+.row{display:flex;justify-content:center;position:relative;margin-bottom:calc(var(--w)*-1*var(--sink))}
+/* --d is the height of one doll. Each doll is painted over the one to its left, so strings tuck behind the next doll. */
+.row button{--d:calc(var(--w)*1.45);position:relative;flex:none;width:var(--w);height:calc(var(--w)*1.56);border-radius:10px}
+.row img{position:absolute;max-width:none;width:calc(var(--d)*var(--iw));height:calc(var(--d)*var(--ih));left:calc(50% - var(--d)*var(--ix));bottom:calc(var(--d)*var(--drop)*-1);pointer-events:none;filter:drop-shadow(0 2px 1.5px #21172555)}
+/* hover: --grow is how big the doll gets. It grows from its feet and comes in front of its neighbors. */
+.row button img{--grow:1.45;transform-origin:calc(var(--ix)/var(--iw)*100%) calc((var(--ih) - var(--drop))/var(--ih)*100%);transition:transform .28s cubic-bezier(.2,.9,.3,1.35)}
+@media(hover:hover){.row button{z-index:0;transition:z-index 0s .22s}.row button:hover{z-index:2;transition:none}.row button:hover img{transform:scale(var(--grow)) rotate(-3deg)}}
+.row button:focus-visible{z-index:2}.row button:focus-visible img{transform:scale(var(--grow))}
+/* off-white burst that pops up behind the hovered doll. --bw is its width, measured in doll widths. */
+.row button:before{content:"";--bw:2.9;position:absolute;z-index:-1;left:50%;bottom:calc(var(--w)*(1.05 - var(--bw)*.472));width:calc(var(--w)*var(--bw));aspect-ratio:979/924;margin-left:calc(var(--w)*var(--bw)/-2);background:url(../img/hover-burst.svg) center/contain no-repeat;transform:scale(0) rotate(-25deg);pointer-events:none;transition:transform .2s ease-in}
+@media(hover:hover){.row button:hover:before{transform:none;transition:transform .34s cubic-bezier(.2,.9,.3,1.35)}}
+.row button:focus-visible:before{transform:none}
+/* candles: behind the dolls, pushed down into the cake to the height set in js/content.js */
+.row img.candle{--cw:calc(var(--w)*.25);--ch:calc(var(--cw)*11.639);width:var(--cw);height:var(--ch);left:calc(var(--w)*(var(--at) + .25) - var(--cw)/2);bottom:calc(var(--w)*var(--tall) - var(--ch));filter:drop-shadow(0 0 7px #ffd97a80)}
+.layer{position:relative;width:100%;height:auto;aspect-ratio:calc(var(--aw)/(var(--ah)*var(--squash)));object-fit:fill;pointer-events:none}
+
+/* ============ 7. Details, about, fine print ============ */
+.info{padding:32px 0 46px;display:grid;gap:24px}
+details,dialog{background:#fff;border:var(--border);box-shadow:var(--shadow);border-radius:var(--radius);padding:20px}
+summary{list-style:none;font-size:23px;line-height:1.2}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";border-right:2px solid;border-bottom:2px solid;width:10px;height:10px;transform:rotate(45deg);margin:0 5px 4px}
+details[open] summary:after{transform:rotate(225deg);margin:5px 5px 0}
+.story{display:grid;align-items:center;gap:22px;margin:16px 0 24px}
+.pack{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center;background:var(--pink);border:var(--border);border-radius:16px;padding:16px 18px 14px 14px}
+.pack img{height:auto;filter:drop-shadow(0 5px 5px #21172540)}
+.pack h3{font-size:23px;margin-bottom:6px}.pack p{font-size:16px;line-height:1.42}
+article p+p,.legal p+p{margin-top:13px}
+article p:last-child{font-size:14px}
+aside{padding:22px;background:var(--soft-green);border:var(--border);border-radius:16px}
+aside .badge{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;margin-bottom:14px;border:var(--border);background:var(--paper);overflow:hidden}
+aside .badge svg{width:58%;fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+aside h3{font-size:24px;margin-bottom:12px}
+.legal{margin-top:20px;color:#161216}
+.legal a{color:#652797;font-weight:600}
+
+/* ============ 8. Past winners ============ */
+.won{padding:6px 0 48px}.won h2{font-size:36px;margin-bottom:20px}
+.ws{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 18px 8px}
+.ws figure{flex:0 0 230px;margin:0;border:var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;background:#fff;scroll-snap-align:center}
+.ws img,.ws .empty{aspect-ratio:3/4;height:auto;border-bottom:var(--border)}
+.ws .empty{display:grid;place-items:center;background:var(--lilac);font:700 11px/1.4 var(--font-label);text-transform:uppercase}
+.ws figcaption{padding:11px 14px 14px;font-size:14px;line-height:1.4}.ws b{display:block;font:700 19px/1.3 var(--font-heading);text-transform:uppercase}
+
+/* ============ 9. Pop-ups and the sticky button ============ */
+dialog{background:var(--paper);width:min(94%,445px);padding:28px 22px;color:inherit;max-height:94dvh;max-width:96vw}
+dialog::backdrop{background:rgb(21 12 23/.88)}
+.x{position:absolute;right:12px;top:12px;z-index:5}
+#preview h2{font-size:35px;margin:26px 0 18px}
+#preview .cta{font-size:22px;margin-top:24px}
+.eyebrow{margin-top:6px}
+#viewer{width:fit-content;padding:0;overflow:hidden}
+.viewerbox{position:relative}
+#big{display:block;width:auto;height:auto;max-width:92vw;max-height:78dvh;object-fit:contain;touch-action:pan-y}
+.viewnav{justify-content:space-between;padding:9px 13px;gap:12px}
+/* Doll close-up: no box, just the doll over the darkened page. --d is the doll's height; its body sits in the middle of the screen. */
+#viewer.doll{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;background:none}
+#viewer.doll,#viewer.doll *{touch-action:none}
+#viewer.doll .viewerbox{position:absolute;inset:0;overflow:hidden}
+#viewer.doll #big{--d:min(64dvh,112vw);position:absolute;max-width:none;max-height:none;width:calc(var(--d)*var(--iw));height:calc(var(--d)*var(--ih));left:calc(50% - var(--d)*var(--ix));top:calc(50% - var(--d)*(var(--ih) - var(--drop) - .5));filter:drop-shadow(0 12px 14px #0007)}
+#viewer.doll .x{right:max(16px,2vw);top:max(16px,2vw)}
+#viewer.doll .viewnav{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:0;gap:8px;color:var(--paper);white-space:nowrap}
+#viewer.doll .viewnav button{color:var(--ink)}
+#viewer.doll .viewnav span{background:var(--ink);padding:9px 14px;border-radius:60px}
+body:has(#viewer.doll[open]) #bar{visibility:hidden}
+#bar{position:fixed;z-index:9;inset:auto 0 0;background:var(--page);border-top:var(--border);padding:10px 18px calc(14px + env(safe-area-inset-bottom));transition:transform .25s}
+#bar .cta{margin:0;min-height:54px;text-decoration:none;font-size:23px}
+#bar.off{transform:translateY(110%);visibility:hidden}
+
+/* ============ Celebration after "Donate" ============ */
+#celebrate{--lime:#eeff5b;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;cursor:pointer;touch-action:manipulation;user-select:none;
+background:#f4ebe0 url(../img/celebrate-frosting.webp) 50% 50%/cover}
+#celebrate:not([open]){display:none}
+#celebrate canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#celebrate .win{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;visibility:hidden;padding-bottom:4dvh}
+#celebrate .win.on{visibility:visible}
+#celebrate .num,#celebrate .word{font-family:var(--font-heading);font-weight:700;line-height:1;text-transform:uppercase;paint-order:stroke fill;-webkit-text-stroke:.07em var(--ink);white-space:nowrap}
+#celebrate .num{--fs:min(40dvh,calc(168vw/var(--len)),340px);font-size:var(--fs);color:var(--lime);letter-spacing:-.02em;font-variant-numeric:tabular-nums;filter:drop-shadow(.035em .04em 0 var(--ink))}
+#celebrate .word{font-size:min(17dvh,21vw,150px);margin-top:.06em;color:var(--paper);letter-spacing:.01em;-webkit-text-stroke-width:.09em;filter:drop-shadow(.045em .05em 0 var(--ink))}
+#celebrate .pill{margin-top:22px;background:var(--paper);border:var(--border);box-shadow:4px 4px 0 var(--lime);border-radius:99px;padding:9px 18px;font:700 clamp(11px,3vw,14px)/1.3 var(--font-label);letter-spacing:.04em;text-transform:uppercase;transform:rotate(-2deg)}
+#celebrate .hint{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));text-align:center;font:700 10px/1.3 var(--font-label);letter-spacing:.08em;text-transform:uppercase}
+#celebrate .hint{width:max-content;margin:auto;background:var(--paper);border-radius:99px;padding:6px 12px}
+@media(prefers-reduced-motion:no-preference){
+#celebrate[open]{animation:cel-in .2s ease-out}
+#celebrate.bye{transition:transform .42s cubic-bezier(.6,0,.8,.3);transform:translateY(-101%)}
+#celebrate .on .num{animation:cel-pop .6s cubic-bezier(.3,1.5,.5,1) backwards}
+#celebrate .on .word{animation:cel-pop .5s .16s cubic-bezier(.3,1.5,.5,1) backwards}
+#celebrate .on .pill{animation:cel-pill .4s .85s cubic-bezier(.3,1.5,.5,1) backwards}
+}
+@keyframes cel-in{from{opacity:0}}
+@keyframes cel-pop{from{transform:scale(.3) rotate(-5deg);opacity:0}}
+@keyframes cel-pill{from{transform:scale(.4) rotate(8deg);opacity:0}}
+
+/* ============ 10. Screen sizes ============ */
+@media(max-width:559px){
+.hero .dek{margin-top:40px}.burst:before{inset:-.4em -.29em -.5em}
+.stage{aspect-ratio:1.08}
+.controls{height:44px;bottom:10px}
+.controls button{width:39px;height:40px}
+}
+@media(max-width:359px){.wrap{width:calc(100% - 26px)}.option{gap:6px;padding:11px 9px}.controls{bottom:8px;font-size:9px}.film{--h:34px;left:7px;bottom:13px}.controls{right:8px}.brand{width:106px}#money{font-size:12px}}
+@media(min-width:560px){
+.wrap{width:min(calc(100% - 64px),1216px)}
+.hero{max-width:640px}
+.timing{font-size:12px}
+}
+@media(min-width:920px){
+#viewer.doll #big{--d:min(66dvh,43vw/(var(--iw) - var(--ix)))}
+:root{--radius:28px;--shadow:0 5px var(--ink);--border:2.5px solid var(--ink)}
+.nav{height:78px}
+nav,nav.open{display:flex;gap:clamp(14px,2.2vw,36px);position:static;padding:0}
+.brand{position:static;transform:none;width:155px}
+#menu{display:none}
+.login{padding:13px 26px;font-size:11px}
+.wrap{width:min(90%,1216px)}
+.hero{max-width:none;grid-template-areas:"visual intro" "visual entry" "timing entry";grid-template-columns:1.14fr 1fr;grid-template-rows:auto 1fr auto;column-gap:clamp(38px,5.4vw,80px);row-gap:24px;padding:46px 0 52px}
+.visual{display:flex;flex-direction:column;gap:21px}
+.stage{flex:1;min-height:min(41vw,552px);aspect-ratio:auto}
+.wish{object-position:50% 66%}
+#expand span{width:44px;height:44px;top:20px;right:20px}
+#expand svg{width:21px}
+.controls{height:46px;bottom:19px;font-size:12px;gap:8px}
+.film{--h:52px;left:16px;bottom:16px}
+.controls{right:20px}
+.controls button{width:40px;height:40px}
+#thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+#thumbs button{height:clamp(62px,5.7vw,82px);overflow:hidden;border:2px solid var(--ink);border-radius:14px;position:relative}
+#thumbs .current{outline:3px solid var(--brush);outline-offset:2px}
+.more{position:absolute;inset:0;background:#150f1a9c;color:#fff;display:grid;place-items:center;font:700 24px var(--font-heading)}
+.intro{margin:0}
+.dek{margin-top:54px;font-size:18px}
+.join{font-size:15.5px;margin:-10px 0 16px}
+.timing{font-size:clamp(10px,.86vw,12px);letter-spacing:.02em;align-self:start;min-height:28px}
+.timing span{gap:10px}
+.timing svg{width:20px;height:20px}
+#enter{padding-top:20px}
+#how{margin-bottom:18px}
+.option{padding:14px 18px;gap:14px;min-height:64px}
+.options{gap:12px}
+.cta{min-height:66px;margin-top:16px;gap:20px}
+.cta .arrow{width:38px;height:28px}
+.notice{font-size:13px;margin-top:18px}
+.collection{padding-top:50px}#cake{--sink:.27;--stack:1;margin-top:calc(30px + var(--w)*.8);padding-bottom:56px}
+.info{padding:50px 0;gap:32px}
+details{padding:30px 34px}
+summary{font-size:30px}
+.story{grid-template-columns:1fr 1.65fr;gap:38px;font-size:17px}
+.pack{grid-template-columns:1fr;text-align:center;padding:26px 24px 24px;gap:20px}.pack img{width:min(100%,235px);margin:auto}.pack h3{font-size:27px}.pack p{font-size:17px}
+aside{display:grid;align-items:center;grid-template-columns:104px 1fr 1.8fr;gap:30px;padding:28px}
+aside .badge{margin:0;width:104px;height:104px}
+aside h3{font-size:30px;margin:0}
+.won{padding-bottom:64px}.won h2{font-size:50px}.ws{width:min(90%,1216px);margin:auto;padding:0 0 8px}.ws figure{flex:1 1 0}
+#bar{display:none}
+footer small{width:auto;margin-left:20px}
+}
+@media(hover:hover){.circle:hover{background:var(--pink)}.film:not(:disabled):hover{transform:scale(1.07) rotate(-2deg)}.cta:hover{background:var(--mint-hover);transform:translateY(-2px);box-shadow:0 6px var(--ink)}#thumbs button:hover{border-color:#e977a6}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .16s,transform .18s,box-shadow .18s}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row button img,.row button:before,.row button:hover:before{transition:none}}

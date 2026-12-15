@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hayley 38 dolls page (my version)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Editable design preview of a Propeller sweepstakes page for 38 hand-painted Hayley dolls: a candlelit cake video you can blow out, a $38 birthday donation choice, and all 38 dolls on a tiered cake. Not a live entry page.">
+<link rel="preload" as="image" href="img/faces.webp" type="image/webp">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 48.601 35.514"><path style="fill:currentColor;stroke:none" d="M45.824,8.937c-2.243-1.302-4.23-3.246-6.707-4.155c-2.517-0.924-5.096-1.324-7.597-2.386c-1.9-0.807-3.733-1.916-5.738-2.261c-1.45-0.25-3.046-0.251-4.37,0.878c-0.475,0.405-0.957,0.999-0.822,1.653c0.164,0.797,0.79,1.412,1.269,1.868c0.765,0.728,1.606,1.308,2.457,1.84c1.628,1.018,3.322,1.829,4.996,2.706c0.878,0.46,1.61,1.146,2.409,1.812c0.818,0.682,1.664,1.086,2.603,1.396c0.553,0.183,1.085,0.402,1.591,0.707c0.456,0.146,0.902,0.33,1.334,0.563c-1.548-0.041-3.281,0.135-4.855,0.08c-8.926-0.471-18.334-1.048-27.388-0.602c-4.415,0.473-6.48,3.847-3.828,5.623l0.144,0.094c3.161,1.925,7.933,0.96,12.217,0.862c5.482-0.073,11.014,0.038,16.466,0.095c2.002,0.058,4.083,0.281,6.012-0.079c-0.021,0.018-0.046,0.035-0.066,0.054c-2.057,1.794-4.642,3.232-7.355,4.866c-1.337,1.108-2.674,2.216-3.909,3.546c-1.246,1.343-3.234,3.748-2.837,6.17c0.248,1.513,1.891,1.294,2.767,1.132c2.882-0.534,5.512-2.43,8.244-3.793c0.93-0.702,1.64-1.22,2.648-1.751c3.412-1.913,7.098-5.284,10.173-8.189c0.981-0.998,1.986-2.539,2.486-3.999l0.031-0.131C49.103,13.882,48.554,10.52,45.824,8.937z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+</svg>
+
+<!-- HEADER -->
+<header><div class="wrap nav">
+<button aria-label="Menu" id="menu" aria-expanded="false" aria-controls="links"><svg class="icon" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<a href="../logged-out.html" class="brand"><img alt="Propeller" src="img/propeller-logo.svg"></a>
+<nav id="links"><a href="../dashboard.html">Take Action</a><a href="../rewards.html">Rewards</a><a href="../clubs.html">Clubs</a><a href="../impact.html">Impact</a><a href="../how-it-works.html">How it works</a><a href="../winners.html">Winners</a></nav>
+<a class="login" href="../index.html">Log in</a>
+</div></header>
+
+<main>
+<!-- HERO -->
+<section class="wrap hero" aria-labelledby="headline">
+<div class="visual">
+<div class="stage" aria-label="Birthday photos" role="region">
+<button id="expand" aria-label="Enlarge photo"><img id="feature" alt=""><video id="wish" class="wish" src="video/candles-lit.mp4" poster="img/photos/wish-poster.jpg" muted loop playsinline preload="auto" aria-label="Two lit candles on a birthday cake with Hayley dolls"></video><video id="blowout" class="wish" src="video/candles-blown-out.mp4" muted playsinline preload="auto" aria-label="The candles are blown out"></video><span><svg class="icon"><use href="#zoom"/></svg></span></button>
+<img class="seal" src="img/38-winners.svg" width="239" height="206" alt="38 winners!">
+<button class="film" id="blow"><img src="img/make-a-wish.svg" alt="Make a wish"></button>
+<div class="controls"><button aria-label="Previous photo" class="circle back" id="prev"><svg class="icon arrow"><use href="#arrow"/></svg></button><span aria-live="polite" id="frame"></span><button aria-label="Next photo" class="circle" id="next"><svg class="icon arrow"><use href="#arrow"/></svg></button></div>
+</div>
+<div id="thumbs" aria-label="Photo previews"></div>
+</div>
+<div class="intro">
+<h1 id="headline">38 Dolls for <span class="burst">Hayley’s 38th<br>Birthday
+<picture><source srcset="img/faces-still.webp" media="(prefers-reduced-motion:reduce)"><img class="faces" src="img/faces.webp" width="292" height="300" alt=""></picture></span></h1>
+<p class="dek">Support <strong>Dolly Parton's Imagination Library</strong> for a chance to win one of 38 hand-painted dolls for Hayley's 38th birthday!</p>
+</div>
+<div class="timing"><span><svg class="icon"><use href="#time"/></svg> Ends Jan 2, 2027 at 11:59 PM PT</span><a href="#finePrint">Fine Print</a></div>
+
+<!-- DONATION BOX -->
+<section id="enter" aria-labelledby="how">
+<h2 id="how">Take action to enter or <a class="free" href="?show=amoe">enter for free</a></h2>
+<p class="join">Join Hayley Williams &amp; take action for a chance to win!</p>
+<form id="donation">
+<div class="options" role="group" aria-label="Donation amount">
+<label class="option selected" id="special"><input type="radio" name="gift" checked value="38"><b>$38</b><img class="tag" src="img/birthday-bonus.svg" width="1507" height="363" alt="Birthday bonus"><span class="reward"><strong>950 entries</strong><small>Includes 570 bonus</small></span></label>
+<div class="option" id="other"><input type="radio" name="gift" value="custom" aria-label="Choose another amount"><label for="money" class="amount"><span>$</span><input type="text" id="money" inputmode="decimal" placeholder="Other amount" aria-label="Other amount in dollars" autocomplete="off" maxlength="9"></label><span id="rate">10 entries / $1</span></div>
+</div>
+<p id="tip" hidden>Heads up: the $38 birthday gift gets 950 entries.</p>
+<button id="donate" class="cta"><span aria-live="polite">Donate $38 · Get 950 entries</span> <svg class="icon arrow"><use href="#arrow"/></svg></button>
+</form>
+<p class="notice">No purchase or donation necessary to enter or win. <a href="?show=amoe" class="free">Enter without contributing</a></p>
+</section>
+</section>
+
+<!-- MEET THE DOLLS -->
+<section class="collection" id="collection" aria-labelledby="meet"><div class="wrap">
+<div class="galleryhead"><h2 id="meet"><img src="img/flower.svg" alt=""><span>Meet the dolls</span><img class="doodle" src="img/dog.svg" alt=""></h2><p>Tap one to see it up close.</p></div>
+</div><div id="cake"></div></section>
+
+<!-- DETAILS -->
+<div class="wrap info">
+<details open><summary>Important details</summary>
+<div class="story"><div class="pack"><img src="img/doll-boxes.webp" alt="A pyramid of pink Happy Birthday Hayley Doll boxes"><div><h3>Package includes:</h3><p>One (1) of 38 hand-painted dolls that feature different "Hayley outfits"</p></div></div>
+<article>
+<p><strong>Support Dolly Parton's Imagination Library for a chance to win one of 38 hand-painted dolls for Hayley's 38th birthday!</strong></p>
+<p>Hayley Williams is turning 38, and we're celebrating with 38 one-of-a-kind dolls, each hand-painted in a different Hayley outfit.</p>
+<p>From the stage looks fans have screamed along to for years to the eras that made you fall in love with her all over again, every doll is its own little tribute. Thirty-eight lucky fans will each take one home.</p>
+<p>Enter for your chance to win and help put free books into the hands of young kids at the same time.</p>
+<p><strong>All you have to do is take action to get your first entry. After that, every 5 points you earn is enough for another entry.</strong></p>
+<p>*All donations are processed via our Change Foundation.</p>
+</article></div>
+<!-- To use the charity's logo, replace the svg inside .badge with <img src="img/your-logo.jpg" alt="..."> -->
+<aside><div class="badge"><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M16 6C12 2 7 2 2 3v18c5-1 10-1 14 3 4-4 9-4 14-3V3c-5-1-10-1-14 3Zm0 0v18"/></svg></div><h3>About Dolly Parton's Imagination Library</h3><p>Dolly Parton's Imagination Library is a book gifting program that mails free, high-quality books to children from birth until they begin school, no matter their family's income.</p></aside>
+</details>
+
+<!-- FINE PRINT -->
+<details id="finePrint" open><summary>Fine Print</summary><div class="legal"><p><strong>Deadline to enter:</strong> 11:59 p.m. PT January 2, 2027<br><strong>Sweepstakes drawing date:</strong> January 4, 2027<br><strong>Sponsor:</strong> Propeller Impact.<br><strong>Beneficiary</strong>: OCF for the benefit of Dolly Parton's Imagination Library.<br><strong>Selection Process:</strong> Winners are selected using a computer generated selection method to ensure that each drawing is conducted completely at random. Each winner will receive one (1) doll. We will notify winners via email and phone. Each selected winner will have 48 hours to respond before a new winner is randomly selected.<br><strong>Number of winners:</strong> 38<br><strong>Eligibility:</strong> You must be at least 18 years old to win. Sweepstakes is open to participants internationally, except for places where sweepstakes or the awarding of a prize is prohibited. Subject to all applicable laws.<br><strong>Approximate Retail Value:</strong> $500 USD per doll<br><strong>Disclosure:</strong> Promotion is subject to <a href="https://www.propeller.la/support/1936/official-rules">Official Rules</a> &amp; <a href="https://www.propeller.la/support/1738/terms-of-use">Terms of Use</a>. When you submit your personal information, you also agree to receive updates, special offers, and other information from Hayley Williams. Void where prohibited. All donations are to Our Change Foundation (EIN: 86-3353394), a nonprofit Section 501(c)(3) organization that makes grants to the nonprofits suggested by you here. Our Change Foundation (OCF) will not charge platform fees against the donations and will send the funds to the nonprofit suggested by you here unless (1) the suggested charity's public charity status with the Internal Revenue Service as an organization described in Section 501(c)(3) of the Internal Revenue Code has changed or has been revoked; or (2) the suggested Charity refuses to use the funds for those purposes described in Section 501(c)(3) of the Internal Revenue Code; or (3) Charity's registration to solicit charitable contributions with the California Attorney General's Office Registry of Charitable Trusts is not in good standing, which means that the registration is delinquent or suspended or revoked, or the charity is not otherwise prohibited from soliciting or operating in the state by the Attorney General. If OCF is unable to grant a donation to your suggested nonprofit, then OCF will choose a nonprofit that has a similar mission to your suggested charity and provide the donation to that charity. OCF will send the funds to the suggested nonprofit within 365 days of receiving the contribution. The maximum length of time it takes OCF to send the donation or a grant of the recommended donation to a recipient charity is 365 days.<br><strong>About Propeller:</strong> Propeller is a community-supported public benefit corporation that exists to inspire activism and build movements for change. <a href="https://propeller.la/thisispropeller">Learn more</a>.</p>
+<p>NO PURCHASE OR DONATION IS NECESSARY TO ENTER OR WIN. A PURCHASE OR DONATION WILL NOT IMPROVE YOUR ODDS OF WINNING. CLICK <a class="free" href="?show=amoe">HERE</a> FOR FREE METHOD OF ENTRY.</p></div></details>
+</div>
+
+<!-- PAST WINNERS: placeholders. Swap each .empty block for an <img> and fill in the caption. -->
+<section class="won"><div class="wrap"><h2>They took action<br>and they won</h2></div><div class="ws">
+<figure><!-- <img src="img/winner-N.jpg" alt=""> --><div class="empty">Winner photo</div><figcaption><b>Winner name</b>What they won</figcaption></figure>
+<figure><!-- <img src="img/winner-N.jpg" alt=""> --><div class="empty">Winner photo</div><figcaption><b>Winner name</b>What they won</figcaption></figure>
+<figure><!-- <img src="img/winner-N.jpg" alt=""> --><div class="empty">Winner photo</div><figcaption><b>Winner name</b>What they won</figcaption></figure>
+<figure><!-- <img src="img/winner-N.jpg" alt=""> --><div class="empty">Winner photo</div><figcaption><b>Winner name</b>What they won</figcaption></figure>
+</div></section>
+</main>
+
+<!-- FOOTER -->
+<footer><div class="wrap"><img src="img/propeller-logo.svg" alt="Propeller"><a href="https://www.propeller.la/support/1936/official-rules">Official Rules</a><a href="https://www.propeller.la/support/1738/terms-of-use">Terms of Use</a><a href="https://www.propeller.la/support">Support</a><small>Photography by Elise Joseph James</small></div></footer>
+
+<!-- POP-UPS -->
+<div id="bar"><a class="cta" href="#enter">Enter now</a></div>
+<dialog id="viewer" aria-label="Photo viewer"><div class="viewerbox"><button class="circle x" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><use href="#close"/></svg></button><img alt="" id="big">
+<div class="viewnav"><button class="circle back" aria-label="Previous image"><svg class="icon arrow"><use href="#arrow"/></svg></button><span aria-live="polite"></span><button class="circle" aria-label="Next image"><svg class="icon arrow"><use href="#arrow"/></svg></button></div></div></dialog>
+<dialog id="preview" aria-labelledby="result"><button class="circle x" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><use href="#close"/></svg></button><div class="eyebrow">Campaign preview</div><h2 id="result"></h2><p></p><button class="cta done">Back to the giveaway</button></dialog>
+<!-- CELEBRATION: plays after "Donate" (js/celebrate.js) -->
+<dialog id="celebrate" aria-label="Celebration">
+<div class="win" role="status"><b class="num"></b><span class="word"></span><span class="pill"></span></div>
+<canvas aria-hidden="true"></canvas>
+<button class="circle x" aria-label="Skip to the page"><svg class="icon" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+<p class="hint">Tap to skip · Preview, no donation made</p>
+</dialog>
+<script src="js/content.js"></script>
+<script src="js/site.js"></script>
+<script src="js/celebrate.js"></script>
+</body>
+</html>
