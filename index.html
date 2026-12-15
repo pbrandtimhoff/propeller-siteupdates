@@ -766,6 +766,18 @@
 </style>
 
 <style id="live-assets">
+  /* Gorge slide: Mt. Joy photo, then a slow crossfade to Rainbow Kitten Surprise halfway through the slide's 8s */
+  .hx-gorge .hx-bg{object-position:100% 30%;}
+  .hx-gorge .hx-bg-b{opacity:0;}
+  .hx-gorge::after{background:linear-gradient(90deg,rgba(10,7,16,.5) 0%,rgba(10,7,16,.25) 38%,rgba(10,7,16,0) 60%),linear-gradient(0deg,rgba(10,7,16,.4),rgba(10,7,16,0) 40%);}
+  .hx-gorge.on .hx-bg-b{animation:hx-gorge-x 8s linear both;}
+  .hx.paused .hx-gorge .hx-bg-b{animation-play-state:paused;}
+  /* while the slide fades out, keep the second photo up so the first one does not flash back */
+  .hx-gorge:not(.on) .hx-bg-b{animation:hx-gorge-hold 1s step-end both;}
+  @keyframes hx-gorge-hold{0%{opacity:1;}100%{opacity:0;}}
+  @keyframes hx-gorge-x{0%,44%{opacity:0;}56%,100%{opacity:1;}}
+  @media (max-width:700px){.hx-gorge .hx-in{justify-content:flex-end;padding-top:min(88vw,400px);} .hx-gorge::after{background:linear-gradient(0deg,rgba(10,7,16,.64) 0%,rgba(10,7,16,.49) 38%,rgba(10,7,16,0) 62%);} .hx-gorge .hx-bg{object-position:50% 0;}}
+
   /* "No purchase necessary." nudged 8px to the right */
   .hx .hx-fine{position:relative;left:8px;}
   /* progress bars: coloured fill over a faint track (pink on Hinterland, green on the Sara slides) */
@@ -914,7 +926,20 @@
 </style>
 <main class="hm">
   <section class="hx" aria-roledescription="carousel" aria-label="Featured">
-    <div class="hx-slide hx-vslide hx-hint on" data-dur="12000" aria-roledescription="slide" aria-label="1 of 3">
+    <div class="hx-slide hx-gorge on" data-dur="8000" aria-roledescription="slide" aria-label="1 of 2">
+      <picture><source media="(max-width:700px)" srcset="live/gorge-mtjoy-header-mobile.jpg"><img class="hx-bg hx-bg-a" src="live/gorge-mtjoy-header-v3.jpg" alt=""></picture>
+      <picture><source media="(max-width:700px)" srcset="live/gorge-rks-header-mobile-v2.jpg"><img class="hx-bg hx-bg-b" src="live/gorge-rks-header-v3.jpg" alt=""></picture>
+      <div class="hx-in">
+        <div class="hx-copy">
+          <p class="hx-eye">Win a VIP trip</p>
+          <h2 class="hx-h">See Mt. Joy and Rainbow Kitten Surprise at The Gorge</h2>
+          <p class="hx-sub">2 VIP tickets to see Mt. Joy and Rainbow Kitten Surprise at The Gorge Amphitheatre on August 27 &amp; 28, 2027.</p>
+          <a class="hx-btn" href="rewards.html" target="_top">Enter to win</a>
+          <p class="hx-fine">No purchase necessary.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hx-slide hx-vslide hx-hint" data-dur="12000" aria-roledescription="slide" aria-label="2 of 2">
       <img class="hx-bg" src="live/hinterland-header-poster.jpg" alt="">
       <video class="hx-bg hx-vid" autoplay muted loop playsinline preload="auto" poster="live/hinterland-header-poster.jpg" src="live/hinterland-header.mp4" aria-hidden="true"></video>
       <div class="hx-in">
@@ -936,7 +961,19 @@
         </div>
       </div>
     </div>
-    <div class="hx-slide hx-sara" aria-roledescription="slide" aria-label="2 of 3">
+    <div class="hx-dots" role="tablist" aria-label="Choose slide">
+      <button class="hx-dot on" type="button" role="tab" aria-label="Show slide 1" aria-selected="true"><span></span></button>
+      <button class="hx-dot" type="button" role="tab" aria-label="Show slide 2" aria-selected="false"><span></span></button>
+    </div>
+  </section>
+  <div class="lu-modal" id="lineup-modal" role="dialog" aria-modal="true" aria-label="Hinterland 2027 full lineup" hidden>
+    <div class="lu-backdrop" data-close></div>
+    <img class="lu-img" decoding="async" data-src="live/hinterland-2027-lineup.webp" alt="Hinterland 2027 lineup. Friday: Slayyyter, Remi Wolf, Ashe, Caroline Polachek, Tiffany Day, Florence Road, Violet Grohl, Judith. Saturday: Phoebe Bridgers, Malcolm Todd, The Backseat Lovers, Underscores, Joshua Slone, Emma Ogier, Westside Cowboy, Kinji. Sunday: Billy Strings, Zach Top, Stephen Wilson Jr., Avery Anna, Mon Rovîa, Medium Build, Wade Forster, and more. Plus a special performance by Haywire in a Cornfield.">
+    <button class="lu-x" type="button" aria-label="Close lineup" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <!-- Other hero slides, parked for now. Move them back into .hx (above the Sara slide) and add a dot for each to show them again. -->
+  <template id="hx-parked">
+    <div class="hx-slide hx-sara" aria-roledescription="slide" aria-label="2 of 4">
       <picture><source media="(max-width:700px)" srcset="live/sara-bareilles-header-mobile.jpg"><img class="hx-bg hx-bg-sara" src="live/sara-bareilles-header.jpg" alt=""></picture>
       <div class="hx-in">
         <div class="hx-copy">
@@ -948,7 +985,7 @@
         </div>
       </div>
     </div>
-    <div class="hx-slide hx-sara hx-vslide" aria-roledescription="slide" aria-label="3 of 3">
+    <div class="hx-slide hx-sara hx-vslide" aria-roledescription="slide" aria-label="3 of 4">
       <img class="hx-bg" src="live/sara-bareilles-header-poster.jpg" alt="">
       <video class="hx-bg hx-vid" muted loop playsinline preload="none" poster="live/sara-bareilles-header-poster.jpg" data-src="live/sara-bareilles-header.mp4" aria-hidden="true"></video>
       <div class="hx-in">
@@ -961,19 +998,6 @@
         </div>
       </div>
     </div>
-    <div class="hx-dots" role="tablist" aria-label="Choose slide">
-      <button class="hx-dot on" type="button" role="tab" aria-label="Show slide 1" aria-selected="true"><span></span></button>
-      <button class="hx-dot" type="button" role="tab" aria-label="Show slide 2" aria-selected="false"><span></span></button>
-      <button class="hx-dot" type="button" role="tab" aria-label="Show slide 3" aria-selected="false"><span></span></button>
-    </div>
-  </section>
-  <div class="lu-modal" id="lineup-modal" role="dialog" aria-modal="true" aria-label="Hinterland 2027 full lineup" hidden>
-    <div class="lu-backdrop" data-close></div>
-    <img class="lu-img" decoding="async" data-src="live/hinterland-2027-lineup.webp" alt="Hinterland 2027 lineup. Friday: Slayyyter, Remi Wolf, Ashe, Caroline Polachek, Tiffany Day, Florence Road, Violet Grohl, Judith. Saturday: Phoebe Bridgers, Malcolm Todd, The Backseat Lovers, Underscores, Joshua Slone, Emma Ogier, Westside Cowboy, Kinji. Sunday: Billy Strings, Zach Top, Stephen Wilson Jr., Avery Anna, Mon Rovîa, Medium Build, Wade Forster, and more. Plus a special performance by Haywire in a Cornfield.">
-    <button class="lu-x" type="button" aria-label="Close lineup" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-  <!-- Other hero slides, parked for now. Move them back into .hx (above the Sara slide) and add a dot for each to show them again. -->
-  <template id="hx-parked">
     <div class="hx-slide hx-hol on" aria-roledescription="slide" aria-label="1 of 4">
       <img class="hx-bg" src="live/crowd.webp" alt="">
       <div class="hx-in">
