@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hayley birthday card page (my version)</title>
+<meta name="description" content="Design preview: sign Hayley's birthday card.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" as="image" href="img/faces.webp" media="(prefers-reduced-motion:no-preference)">
+<link rel="preload" as="image" href="img/front-art-730.webp" imagesrcset="img/front-art-730.webp 730w, img/front-art-1120.webp 1120w" imagesizes="(min-width:1180px) 365px, 460px">
+<link rel="stylesheet" href="css/card.css">
+<script>/* keep the card hidden until its closed cover is ready; show it anyway if something goes wrong */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.className='wait';setTimeout(()=>document.documentElement.className='',4000)}</script></head><body>
+
+<!-- HEADER -->
+<header><div class="bar"><img class="logo" src="img/propeller-logo.svg" alt="Propeller"><span class="pill">Preview</span></div></header>
+
+<main class="wrap">
+<!-- FORM -->
+<section class="sign" aria-labelledby="headline">
+<h1 id="headline"><span class="burst">Want to sign<br>Hayley's <picture><source media="(prefers-reduced-motion:reduce)" srcset="img/faces-still.webp"><img class="face" src="img/faces.webp" alt=""></picture><br>birthday card?</span></h1>
+<p class="intro">We're going to print one giant card, signed by everyone, and deliver to Hayley.</p>
+<form id="form" novalidate>
+<label for="note">Your birthday note</label>
+<textarea id="note" maxlength="140" placeholder="Happy 38th, Hayley!"></textarea>
+<p class="count" id="count">0 / 140</p>
+<div class="two"><div><label for="name">First name</label><input id="name" maxlength="30" autocomplete="off"></div>
+<div><label for="state">State</label><select id="state"><option value="">Choose</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Puerto Rico</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>Washington DC</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option><option>Outside the US</option></select></div></div>
+<button class="cta">Sign the card</button>
+<p class="status" id="status" role="status"></p>
+</form>
+<p class="fine">First name and state only. Our team reads every note before it goes on the card. Signing doesn't add entries.</p>
+</section>
+
+<!-- THE CARD -->
+<section class="table" aria-label="Hayley's birthday card">
+<div class="book" id="book"><div class="card" id="card">
+<div class="notes"><!-- a few notes from js/notes.js go here -->
+<div class="col" id="left"><img class="title" src="img/happy-38th.svg" alt="Happy 38th, Hayley!"><div class="note caveat mine empty" id="yours" style="--tilt:-1.5deg"><p>YOUR MESSAGE GOES HERE</p></div></div>
+<div class="col" id="right"></div></div>
+<div class="dolls" hidden><img loading="lazy" src="img/doll-25.webp" alt=""><img loading="lazy" src="img/doll-09.webp" alt=""><img loading="lazy" src="img/doll-28.webp" alt=""></div>
+</div></div>
+<!-- front of the card, shown closed when the page opens -->
+<template id="cover"><div class="cover"><img src="img/front-art-730.webp" srcset="img/front-art-730.webp 730w, img/front-art-1120.webp 1120w" sizes="(min-width:1180px) 365px, 460px" alt=""></div></template>
+<button class="more" id="more" aria-haspopup="dialog" aria-label="See all messages"><img src="img/see-all-messages.svg" alt=""></button>
+</section>
+</main>
+
+<!-- WINDOW WITH EVERY NOTE -->
+<dialog id="all" aria-label="All messages for Hayley">
+<button class="x" id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+<div class="scroll" tabindex="-1"><img class="walltitle" src="img/happy-38th.svg" alt="Happy 38th, Hayley!"><div class="wall" id="wall"></div></div>
+</dialog>
+<script src="js/notes.js"></script>
+<script src="js/pile.js"></script>
+<script src="js/signed.js"></script>
+<script src="js/card.js"></script>
+<script src="js/open.js"></script>
+</body></html>
