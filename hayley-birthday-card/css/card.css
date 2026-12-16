@@ -68,9 +68,9 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
 /* the fold down the middle: hidden on phones, faint on desktop (see "Desktop" below) */
 .card:before{content:"";display:none;position:absolute;inset:0 auto 0 50%;width:10px;margin-left:-5px;background:linear-gradient(90deg,#0000,#8a6a3a2e 45%,#8a6a3a2e 50%,#fff0 100%)}
 .card>*{position:relative}
-/* card height, as a share of its width (first phones, then desktop). Keep at least 133.34 and 66.67 so the front art fits */
+/* card height, as a share of its width (first phones, then desktop). 150 and 75 match the 2:3 front art exactly */
 .table{container-type:inline-size}
-.card{display:flex;flex-direction:column;min-height:146cqi}
+.card{display:flex;flex-direction:column;min-height:150cqi}
 @container (min-width:560px){.card{min-height:75cqi}.card .note{zoom:1.1}}
 .title{width:84%;max-width:250px;height:auto;margin:6px 0 20px;transform:rotate(-6deg)}
 .notes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -126,7 +126,7 @@ dialog:after{content:"";position:absolute;inset:auto 0 0;height:44px;background:
 .shade{position:absolute;inset:0;z-index:1;background:var(--ink);pointer-events:none;border-radius:5px}
 .half .shade{left:50%}
 .cover{background:var(--cover)}
-/* the art keeps its 3:4 shape; any extra height is plain green paper above it */
+/* the art keeps its 2:3 shape; any extra height is plain green paper above it */
 .cover img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 
 /* ===== full screen moment after signing (timing is in js/signed.js) ===== */
