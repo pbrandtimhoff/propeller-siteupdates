@@ -766,6 +766,11 @@
 </style>
 
 <style id="live-assets">
+  /* Fortune Feimster slide: her photo sits on the right; on phones crop to her until a mobile image arrives */
+  .hx-fortune .hx-bg{object-position:100% 30%;}
+  .hx-fortune::after{background:linear-gradient(90deg,rgba(10,7,16,.45) 0%,rgba(10,7,16,.2) 28%,rgba(10,7,16,0) 45%),linear-gradient(0deg,rgba(10,7,16,.3),rgba(10,7,16,0) 35%);}
+  @media (max-width:700px){.hx-fortune .hx-bg{object-position:50% 0;} .hx-fortune::after{background:linear-gradient(0deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 45%);} .hx-fortune .hx-in{justify-content:flex-end;padding-top:min(88vw,400px);}}
+
   /* Gorge slide: Mt. Joy photo, then a slow crossfade to Rainbow Kitten Surprise halfway through the slide's 8s */
   .hx-gorge .hx-bg{object-position:100% 30%;}
   .hx-gorge .hx-bg-b{opacity:0;}
@@ -926,7 +931,19 @@
 </style>
 <main class="hm">
   <section class="hx" aria-roledescription="carousel" aria-label="Featured">
-    <div class="hx-slide hx-gorge on" data-dur="8000" aria-roledescription="slide" aria-label="1 of 2">
+    <div class="hx-slide hx-fortune on" aria-roledescription="slide" aria-label="1 of 3">
+      <picture><source media="(max-width:700px)" srcset="live/fortune-header-mobile.webp"><img class="hx-bg hx-bg-fortune" src="live/fortune-header.webp" alt=""></picture>
+      <div class="hx-in">
+        <div class="hx-copy">
+          <p class="hx-eye">Win a trip</p>
+          <h2 class="hx-h">Meet Fortune Feimster in Las Vegas</h2>
+          <p class="hx-sub">2 tickets to Fortune Feimster's Takin' Care of Biscuits tour in Las Vegas on February 19.</p>
+          <a class="hx-btn" href="rewards.html" target="_top">Enter to win</a>
+          <p class="hx-fine">No purchase necessary.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hx-slide hx-gorge" data-dur="8000" aria-roledescription="slide" aria-label="2 of 3">
       <picture><source media="(max-width:700px)" srcset="live/gorge-mtjoy-header-mobile.jpg"><img class="hx-bg hx-bg-a" src="live/gorge-mtjoy-header-v3.jpg" alt=""></picture>
       <picture><source media="(max-width:700px)" srcset="live/gorge-rks-header-mobile-v2.jpg"><img class="hx-bg hx-bg-b" src="live/gorge-rks-header-v3.jpg" alt=""></picture>
       <div class="hx-in">
@@ -939,7 +956,7 @@
         </div>
       </div>
     </div>
-    <div class="hx-slide hx-vslide hx-hint" data-dur="12000" aria-roledescription="slide" aria-label="2 of 2">
+    <div class="hx-slide hx-vslide hx-hint" data-dur="12000" aria-roledescription="slide" aria-label="3 of 3">
       <img class="hx-bg" src="live/hinterland-header-poster.jpg" alt="">
       <video class="hx-bg hx-vid" autoplay muted loop playsinline preload="auto" poster="live/hinterland-header-poster.jpg" src="live/hinterland-header.mp4" aria-hidden="true"></video>
       <div class="hx-in">
@@ -964,6 +981,7 @@
     <div class="hx-dots" role="tablist" aria-label="Choose slide">
       <button class="hx-dot on" type="button" role="tab" aria-label="Show slide 1" aria-selected="true"><span></span></button>
       <button class="hx-dot" type="button" role="tab" aria-label="Show slide 2" aria-selected="false"><span></span></button>
+      <button class="hx-dot" type="button" role="tab" aria-label="Show slide 3" aria-selected="false"><span></span></button>
     </div>
   </section>
   <div class="lu-modal" id="lineup-modal" role="dialog" aria-modal="true" aria-label="Hinterland 2027 full lineup" hidden>
