@@ -766,8 +766,9 @@
 </style>
 
 <style id="live-assets">
-  /* Levity slide: vertical concert video (one file for all screens), text at the bottom on phones */
-  .hx-levity .hx-bg{object-position:50% 45%;}
+  /* Levity slide: concert video, a wide cut for desktop and a tall cut for phones; text at the bottom on phones */
+  .hx-levity .hx-bg{object-position:50% 50%;}
+  @media (max-width:700px){.hx-levity .hx-bg{object-position:50% 0;}}
   @media (max-width:700px){.hx-levity .hx-in{justify-content:flex-end;padding-top:min(88vw,400px);}}
 
   /* 38 Dolls slide: "38 winners!" badge in the top right corner; plain background until the header images arrive */
@@ -951,9 +952,9 @@
 </style>
 <main class="hm">
   <section class="hx" aria-roledescription="carousel" aria-label="Featured">
-    <div class="hx-slide hx-vslide hx-levity on" data-dur="10000" data-restart aria-roledescription="slide" aria-label="1 of 6">
-      <img class="hx-bg" src="live/levity-header-poster.webp" alt="">
-      <video class="hx-bg hx-vid" muted loop playsinline preload="auto" poster="live/levity-header-poster.webp" data-src="live/levity-header.mp4" aria-hidden="true"></video>
+    <div class="hx-slide hx-vslide hx-levity on" data-dur="9000" data-restart aria-roledescription="slide" aria-label="1 of 6">
+      <picture><source media="(max-width:700px)" srcset="live/levity-header-mobile-poster-v2.webp"><img class="hx-bg" src="live/levity-header-desktop-poster-v2.webp" alt=""></picture>
+      <video class="hx-bg hx-vid" muted loop playsinline preload="auto" poster="live/levity-header-desktop-poster-v2.webp" data-poster-mobile="live/levity-header-mobile-poster-v2.webp" data-src="live/levity-header-desktop-v2.mp4" data-src-mobile="live/levity-header-mobile-v2.mp4" aria-hidden="true"></video>
       <div class="hx-in">
         <div class="hx-copy">
           <p class="hx-eye">Win a VIP trip</p>
