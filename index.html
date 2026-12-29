@@ -766,6 +766,10 @@
 </style>
 
 <style id="live-assets">
+  /* Levity slide: vertical concert video (one file for all screens), text at the bottom on phones */
+  .hx-levity .hx-bg{object-position:50% 45%;}
+  @media (max-width:700px){.hx-levity .hx-in{justify-content:flex-end;padding-top:min(88vw,400px);}}
+
   /* 38 Dolls slide: "38 winners!" badge in the top right corner; plain background until the header images arrive */
   .hx-dolls::after{background:linear-gradient(90deg,rgba(16,8,30,.82) 0%,rgba(16,8,30,.6) 38%,rgba(16,8,30,.15) 62%,rgba(16,8,30,0) 75%),linear-gradient(0deg,rgba(16,8,30,.35),rgba(16,8,30,0) 30%);}
   .hx-dolls .hx-btn{background:#f7a8d0;color:#260e41;border-color:#260e41;box-shadow:3px 3px 0 #fefff5;}
@@ -947,7 +951,20 @@
 </style>
 <main class="hm">
   <section class="hx" aria-roledescription="carousel" aria-label="Featured">
-    <div class="hx-slide hx-vslide hx-dolls on" data-dur="6000" data-restart aria-roledescription="slide" aria-label="1 of 5">
+    <div class="hx-slide hx-vslide hx-levity on" data-dur="10000" data-restart aria-roledescription="slide" aria-label="1 of 6">
+      <img class="hx-bg" src="live/levity-header-poster.webp" alt="">
+      <video class="hx-bg hx-vid" muted loop playsinline preload="auto" poster="live/levity-header-poster.webp" data-src="live/levity-header.mp4" aria-hidden="true"></video>
+      <div class="hx-in">
+        <div class="hx-copy">
+          <p class="hx-eye">Win a VIP trip</p>
+          <h2 class="hx-h">Meet Levity in Chicago</h2>
+          <p class="hx-sub">2 VIP tickets to Levity's Snow Day 3: Octobot show on January 29, 2027, in Chicago.</p>
+          <a class="hx-btn" href="rewards.html" target="_top">Enter to win</a>
+          <p class="hx-fine">No purchase necessary.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hx-slide hx-vslide hx-dolls" data-dur="6000" data-restart aria-roledescription="slide" aria-label="2 of 6">
       <picture><source media="(max-width:700px)" srcset="live/dolls-header-mobile-poster.webp"><img class="hx-bg" src="live/dolls-header-poster.webp" alt=""></picture>
       <video class="hx-bg hx-vid" muted loop playsinline preload="auto" poster="live/dolls-header-poster.webp" data-poster-mobile="live/dolls-header-mobile-poster.webp" data-src="live/dolls-header.mp4" data-src-mobile="live/dolls-header-mobile.mp4" aria-hidden="true"></video>
       <div class="hx-in">
@@ -964,7 +981,7 @@
         </div>
       </div>
     </div>
-    <div class="hx-slide hx-vslide hx-teb" data-dur="7000" data-restart aria-roledescription="slide" aria-label="2 of 5">
+    <div class="hx-slide hx-vslide hx-teb" data-dur="7000" data-restart aria-roledescription="slide" aria-label="3 of 6">
       <picture><source media="(max-width:700px)" srcset="live/teb-header-mobile-poster-v2.webp"><img class="hx-bg" src="live/teb-header-poster-v2.webp" alt=""></picture>
       <video class="hx-bg hx-vid" muted loop playsinline preload="auto" poster="live/teb-header-poster-v2.webp" data-poster-mobile="live/teb-header-mobile-poster-v2.webp" data-src="live/teb-header-v2.mp4" data-src-mobile="live/teb-header-mobile-v2.mp4" aria-hidden="true"></video>
       <div class="hx-in">
@@ -977,7 +994,7 @@
         </div>
       </div>
     </div>
-    <div class="hx-slide hx-fortune" aria-roledescription="slide" aria-label="3 of 5">
+    <div class="hx-slide hx-fortune" aria-roledescription="slide" aria-label="4 of 6">
       <picture><source media="(max-width:700px)" srcset="live/fortune-header-mobile.webp"><img class="hx-bg hx-bg-fortune" src="live/fortune-header.webp" alt=""></picture>
       <div class="hx-in">
         <div class="hx-copy">
@@ -989,7 +1006,7 @@
         </div>
       </div>
     </div>
-    <div class="hx-slide hx-gorge" data-dur="8000" aria-roledescription="slide" aria-label="4 of 5">
+    <div class="hx-slide hx-gorge" data-dur="8000" aria-roledescription="slide" aria-label="5 of 6">
       <picture><source media="(max-width:700px)" srcset="live/gorge-mtjoy-header-mobile.jpg"><img class="hx-bg hx-bg-a" src="live/gorge-mtjoy-header-v3.jpg" alt=""></picture>
       <picture><source media="(max-width:700px)" srcset="live/gorge-rks-header-mobile-v2.jpg"><img class="hx-bg hx-bg-b" src="live/gorge-rks-header-v3.jpg" alt=""></picture>
       <div class="hx-in">
@@ -1002,7 +1019,7 @@
         </div>
       </div>
     </div>
-    <div class="hx-slide hx-vslide hx-hint" data-dur="12000" aria-roledescription="slide" aria-label="5 of 5">
+    <div class="hx-slide hx-vslide hx-hint" data-dur="12000" aria-roledescription="slide" aria-label="6 of 6">
       <img class="hx-bg" src="live/hinterland-header-poster.jpg" alt="">
       <video class="hx-bg hx-vid" autoplay muted loop playsinline preload="auto" poster="live/hinterland-header-poster.jpg" src="live/hinterland-header.mp4" aria-hidden="true"></video>
       <div class="hx-in">
@@ -1030,6 +1047,7 @@
       <button class="hx-dot" type="button" role="tab" aria-label="Show slide 3" aria-selected="false"><span></span></button>
       <button class="hx-dot" type="button" role="tab" aria-label="Show slide 4" aria-selected="false"><span></span></button>
       <button class="hx-dot" type="button" role="tab" aria-label="Show slide 5" aria-selected="false"><span></span></button>
+      <button class="hx-dot" type="button" role="tab" aria-label="Show slide 6" aria-selected="false"><span></span></button>
     </div>
   </section>
   <div class="lu-modal" id="lineup-modal" role="dialog" aria-modal="true" aria-label="Hinterland 2027 full lineup" hidden>
